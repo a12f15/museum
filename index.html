@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Museum Date</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <p class="eyebrow">A private evening gallery</p>
+      <h1>Museum Date</h1>
+      <p class="lede">Meet in a candlelit museum, hang your own pictures, and spend the night walking, dancing, and staying close.</p>
+
+      <label>
+        Your name
+        <input id="player-name" maxlength="16" placeholder="Type your name" autocomplete="nickname" />
+      </label>
+
+      <div class="role-row">
+        <button class="role selected" data-role="girl" id="role-girl">I am the girl</button>
+        <button class="role" data-role="boy" id="role-boy">I am the boy</button>
+      </div>
+
+      <div class="join-grid">
+        <button id="create-btn" class="primary">Create a room</button>
+        <div class="join-box">
+          <input id="room-code" maxlength="4" placeholder="CODE" />
+          <button id="join-btn">Join room</button>
+        </div>
+      </div>
+      <p id="lobby-error" class="error hidden"></p>
+      <p class="hint-line">Create a room, then send the code. WASD to walk · drag to look around</p>
+    </div>
+  </section>
+
+  <section id="wait-screen" class="overlay hidden">
+    <div class="title-card slim">
+      <p class="eyebrow">Room open</p>
+      <h2>Waiting for your partner</h2>
+      <p class="lede">Share this code so they can join you in the museum.</p>
+      <div class="code-display" id="code-display">----</div>
+      <button id="copy-btn" class="primary">Copy invite</button>
+      <button id="enter-alone">Walk in while you wait</button>
+    </div>
+  </section>
+
+  <header id="hud" class="hidden">
+    <div class="brand">
+      <span>Museum Date</span>
+      <small id="room-label">The Grand Gallery</small>
+    </div>
+    <div class="cast">
+      <div class="cast-card" id="card-you">
+        <span class="dot you"></span>
+        <span id="label-you">You</span>
+      </div>
+      <div class="cast-card" id="card-partner">
+        <span class="dot partner"></span>
+        <span id="label-partner">Waiting...</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="curator-btn">Change pictures</button>
+      <button id="help-btn">How to play</button>
+    </div>
+  </header>
+
+  <nav id="action-bar" class="hidden">
+    <button data-action="dance">Dance</button>
+    <button data-action="wave">Wave</button>
+    <button data-action="hold" class="needs-close">Hold hands</button>
+    <button data-action="hug" class="needs-close">Cuddle</button>
+    <button data-action="kiss" class="needs-close">Kiss</button>
+    <button data-action="twirl" class="needs-close">Twirl</button>
+    <button data-action="sit">Sit</button>
+  </nav>
+
+  <p id="status" class="hidden">Walk with WASD. Drag the mouse to look around.</p>
+
+  <aside id="help-panel" class="panel hidden">
+    <h2>How to play</h2>
+    <ul>
+      <li>Enter your name, create a room, and send the code.</li>
+      <li>Walk with <b>WASD</b> or the arrow keys.</li>
+      <li>Drag the mouse to look around the museum.</li>
+      <li>Stand close together to hold hands, cuddle, kiss, or twirl.</li>
+      <li>Use <b>Change pictures</b> to hang your own photos. Both of you will see them.</li>
+    </ul>
+    <button id="close-help" class="primary">Back to the gallery</button>
+  </aside>
+
+  <aside id="curator-panel" class="panel hidden">
+    <h2>Gallery curator</h2>
+    <p>Choose a frame, then upload a picture. Both of you will see it.</p>
+    <div id="frame-list" class="frame-list"></div>
+    <label class="upload-label">
+      Upload picture for the selected frame
+      <input id="photo-input" type="file" accept="image/*" />
+    </label>
+    <label>
+      Caption
+      <input id="caption-input" maxlength="40" placeholder="A night to remember" />
+    </label>
+    <div class="panel-row">
+      <button id="save-caption" class="primary">Save caption</button>
+      <button id="reset-frame">Restore painting</button>
+    </div>
+    <button id="close-curator">Done</button>
+  </aside>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
